@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Appointment - Medicare Hospital{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Book an Appointment with {{ doctor.name }}</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="doctor-avatar bg-primary text-white">
+                                {{ doctor.name[0] }}
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <h5>{{ doctor.name }}</h5>
+                            <p class="mb-1"><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+                            <p class="mb-1"><strong>Experience:</strong> {{ doctor.experience }} years</p>
+                            <p class="mb-1"><strong>Education:</strong> {{ doctor.education }}</p>
+                            <p class="mb-0"><strong>Availability:</strong> {{ doctor.availability }}</p>
+                        </div>
+                    </div>
+                    <form method="POST" action="{{ url_for('book_appointment') }}">
+                        <input type="hidden" name="doctor_id" value="{{ doctor.id }}">
+                        
+                        <div class="mb-3">
+                            <label for="appointment_date" class="form-label">Appointment Date</label>
+                            <input type="date" class="form-control" id="appointment_date" name="appointment_date" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="appointment_time" class="form-label">Appointment Time</label>
+                            <input type="time" class="form-control" id="appointment_time" name="appointment_time" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="symptoms" class="form-label">Symptoms or Reason for Visit</label>
+                            <textarea class="form-control" id="symptoms" name="symptoms" rows="4" required></textarea>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Book Appointment</button>
+                            <a href="{{ url_for('patient_dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Get today's date in YYYY-MM-DD format
+    const today = new Date().toISOString().split('T')[0];
+    
+    // Set min attribute to today
+    document.getElementById('appointment_date').setAttribute('min', today);
+    
+    // Validate appointment time based on doctor's availability
+    document.getElementById('appointment_form').addEventListener('submit', function(event) {
+        // Add validation logic here if needed
+    });
+</script>
+{% endblock %}
